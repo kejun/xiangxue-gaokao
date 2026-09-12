@@ -1,0 +1,1 @@
+<script setup lang="ts">import type{Tier}from'../model';import{tierInfo}from'../engine';defineProps<{tier:Tier}>();</script><template><span :class="['tier',tier]">{{tierInfo[tier].symbol}} {{tierInfo[tier].label}}<small>{{tierInfo[tier].english}}</small></span></template>

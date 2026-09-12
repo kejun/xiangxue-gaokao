@@ -1,0 +1,9 @@
+node_modules/
+.sites-runtime/
+.env*
+dist/
+
+.openai/
+.vercel/
+.DS_Store
+*.pem

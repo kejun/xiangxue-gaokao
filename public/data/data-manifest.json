@@ -1,0 +1,207 @@
+{
+  "version": "2026.09.12.2",
+  "crawl_date": "2026-09-12",
+  "years": [
+    2024,
+    2025,
+    2026
+  ],
+  "schools": 620,
+  "groups": 1599,
+  "official_records_by_year": {
+    "2024": 1258,
+    "2025": 1397,
+    "2026": 1597
+  },
+  "rank_rows_by_year": {
+    "2024": 300,
+    "2025": 318,
+    "2026": 312
+  },
+  "three_year_groups": 771,
+  "plans_verified": 1597,
+  "rules_verified": 0,
+  "coverage_rate": 99.87,
+  "coverage_note": "以2026年官方本科普通批计划中的 1597 个专业组为分母，投档线匹配 1595 组，覆盖 99.87%。这不代表2027年覆盖率。",
+  "sources": {
+    "groups2024": "https://www.bjeea.cn/html/gkgz/tzgg/2024/0720/85632.html",
+    "groups2025": "https://www.bjeea.cn/html/gkgz/tzgg/2025/0720/87252.html",
+    "groups2026": "https://www.bjeea.cn/html/gkgz/tzgg/2026/0720/88283.html",
+    "rank2024": "https://www.bjeea.cn/html/gkgz/fujian/2024/0625/85432.html",
+    "rank2025": "https://www.bjeea.cn/html/gkgz/tzgg/2025/0625/87165.html",
+    "rank2026": "https://www.bjeea.cn/html/gkgz/tzgg/2026/0624/88238.html",
+    "plans2026": "https://query.bjeea.cn/queryService/rest/plan/115",
+    "school_metadata2026": "https://hudong.moe.gov.cn/qggxmd/",
+    "double_first2022": "https://www.moe.gov.cn/srcsite/A22/s7065/202202/W020220214318455516037.pdf",
+    "project985": "https://www.moe.gov.cn/srcsite/A22/s7065/200612/t20061206_128833.html",
+    "project211": "https://www.moe.gov.cn/srcsite/A22/s7065/200512/t20051223_82762.html"
+  },
+  "unparsed": [],
+  "limitations": [
+    "2027招生政策、计划和选科要求尚待核验",
+    "逐校章程、分专业录取最低分、保研率及转专业政策尚未完整取得",
+    "历史组内专业构成未逐年核验，不能保证跨年同代码可比",
+    "没有标签不等于已核验为非该层次；独立学院不继承举办高校标签"
+  ],
+  "plan_major_records": 4757,
+  "plan_group_count": 1597,
+  "plan_school_count": 620,
+  "unmatched_plan_groups": [
+    "4310-08",
+    "5010-08"
+  ],
+  "metadata_registry_rows": 2952,
+  "metadata_matched": 620,
+  "metadata_missing": [],
+  "double_first_matched": 153,
+  "audit": {
+    "date": "2026-09-12",
+    "coverage": [
+      {
+        "label": "院校地区",
+        "present": 620,
+        "total": 620
+      },
+      {
+        "label": "院校所在地",
+        "present": 612,
+        "total": 620
+      },
+      {
+        "label": "办学性质",
+        "present": 620,
+        "total": 620
+      },
+      {
+        "label": "主管部门",
+        "present": 620,
+        "total": 620
+      },
+      {
+        "label": "专业计划数",
+        "present": 4757,
+        "total": 4757
+      },
+      {
+        "label": "专业学制",
+        "present": 4757,
+        "total": 4757
+      },
+      {
+        "label": "专业学费",
+        "present": 4757,
+        "total": 4757
+      },
+      {
+        "label": "专业语种",
+        "present": 4757,
+        "total": 4757
+      },
+      {
+        "label": "专业组计划目录",
+        "present": 1597,
+        "total": 1599
+      },
+      {
+        "label": "2026 专业组投档线",
+        "present": 1597,
+        "total": 1599
+      },
+      {
+        "label": "招生章程已逐组核验",
+        "present": 0,
+        "total": 1599
+      }
+    ],
+    "beijing_schools": 67,
+    "beijing_metadata": 64,
+    "tags": {
+      "211": 125,
+      "985": 51,
+      "双一流": 153
+    },
+    "missing_school_metadata": [
+      {
+        "id": "1140",
+        "name": "北京联合大学（京津冀职教改革项目）"
+      },
+      {
+        "id": "1141",
+        "name": "北京信息科技大学（京津冀职教改革项目）"
+      },
+      {
+        "id": "1142",
+        "name": "北京工商大学(京津冀职教改革项目)"
+      },
+      {
+        "id": "3118",
+        "name": "上海交通大学医学院"
+      },
+      {
+        "id": "3121",
+        "name": "复旦大学医学院"
+      },
+      {
+        "id": "3313",
+        "name": "浙江大学医学院"
+      },
+      {
+        "id": "5115",
+        "name": "电子科技大学(沙河校区)"
+      },
+      {
+        "id": "7351",
+        "name": "厦门大学(马来西亚分校)"
+      }
+    ],
+    "unmatched_groups": [
+      {
+        "id": "1020-16",
+        "school": "中央民族大学",
+        "note": "已核对普通批总计划和学校计划查询页，尚未找到该组对应专业计划；保留官方投档线，不以其他组的专业代填。",
+        "source_url": "https://www.bjeea.cn/html/gkgz/tzgg/2026/0720/88283.html"
+      },
+      {
+        "id": "4216-06",
+        "school": "中南财经政法大学",
+        "note": "已核对普通批总计划和学校计划查询页，尚未找到该组对应专业计划；保留官方投档线，不以其他组的专业代填。",
+        "source_url": "https://www.bjeea.cn/html/gkgz/tzgg/2026/0720/88283.html"
+      },
+      {
+        "id": "4310-08",
+        "school": "湖南大学",
+        "note": "专项资格待核验：该组为边防军人子女预科班，普通考生不可据此判断可报；官方计划已取得，但本次普通批投档表无该组线。",
+        "source_url": "https://query.bjeea.cn/queryService/rest/plan/115/4310"
+      },
+      {
+        "id": "5010-08",
+        "school": "重庆大学",
+        "note": "专项资格待核验：该组为边防军人子女预科班，普通考生不可据此判断可报；官方计划已取得，但本次普通批投档表无该组线。",
+        "source_url": "https://query.bjeea.cn/queryService/rest/plan/115/5010"
+      }
+    ],
+    "missing_exact_ranks": [
+      {
+        "id": "1021-02",
+        "school": "北京大学",
+        "year": 2024,
+        "score": 700,
+        "note": "分数落在官方最高合并段，不拆分或虚构精确位次"
+      }
+    ],
+    "incomplete_major_names": [
+      {
+        "id": "4310-01",
+        "school": "湖南大学",
+        "code": "10",
+        "name": "国际经济与贸易(国际经济与贸易（经济学）+数据科学与大数据技术（工"
+      }
+    ],
+    "limitations": [
+      "2027招生政策、计划和选科要求尚待核验",
+      "逐校章程、分专业录取最低分、保研率及转专业政策尚未完整取得",
+      "历史组内专业构成未逐年核验，不能保证跨年同代码可比",
+      "没有标签不等于已核验为非该层次；独立学院不继承举办高校标签"
+    ]
+  }
+}

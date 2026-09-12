@@ -1,0 +1,1 @@
+export default {content:['./index.html','./src/**/*.{vue,ts}'],theme:{extend:{colors:{base:'var(--bg-base)',surface:'var(--bg-surface)',accent:'var(--accent)',primary:'var(--text-primary)',secondary:'var(--text-secondary)'}}}};
