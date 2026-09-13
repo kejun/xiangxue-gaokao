@@ -1,0 +1,67 @@
+version: 1
+id: update-data
+name: 更新向学官方招生数据
+executor: current_agent
+triggers: [更新数据, 把数据更新到最新, 补全最新招生数据]
+runbook: docs/DATA_UPDATE_WORKFLOW.md
+inputs:
+  checked_at: execution_time_utc
+  region: 北京
+  batch: 本科普通批
+  historical_window: latest_three_complete_admission_years
+  target_cohort: preserve_current_product_cohort_unless_requested
+  publish: follow_current_user_authorization
+outputs:
+  - docs/data-updates/<run-id>/sources.json
+  - docs/data-updates/<run-id>/changes.json
+  - docs/data-updates/<run-id>/REPORT.md
+  - public/data/core.json
+  - public/data/data-manifest.json
+steps:
+  - id: prepare
+    action: 同步远程、检查工作区，在独立 worktree 中保存基线与运行记录
+  - id: discover
+    needs: [prepare]
+    action: 逐类核对官方最新公告、修订、年份、批次、分页与完整性分母
+  - id: acquire
+    needs: [discover]
+    action: 合规获取原始文件，记录真实下载时间、SHA256、官方总量与访问状态
+  - id: adapt
+    needs: [acquire]
+    action: 检查年份、接口、PDF布局、页数、日期硬编码，必要时适配并测试解析器
+  - id: import
+    needs: [adapt]
+    action: 在候选目录解析，保留可追溯补全及异常说明，逐项处理跨年代码映射
+  - id: reconcile
+    needs: [import]
+    action: 检查新增、删除、字段变更、来源证据及覆盖率分母，记录所有异常决策
+  - id: validate
+    needs: [reconcile]
+    commands:
+      - npm run validate:data
+      - npm test
+      - npm run build
+    additional_gates:
+      - 每年500至650分完整性与位次一致性
+      - 所有分页及原始总量核对、重复记录和未解析行检查
+      - 数据清单与真实数据一致、来源台账无未处理阻塞
+      - 不混用计划年份和录取历史年份
+      - 候选差异全部解释、已核验信息不被无依据清除
+      - 界面分数、分页、选科、详情、沙盘及缺失提示验证
+  - id: publish
+    needs: [validate]
+    action: 保存更新报告、提交推送、等待CI；按授权部署并核对线上数据哈希
+  - id: close
+    needs: [publish]
+    action: 给出数据实际年份、更新数量、剩余缺口、提交和部署地址
+terminal_states:
+  updated: 有官方新内容，校验通过且授权发布完成
+  no_change: 所有相关官方来源检查成功，内容没有变化
+  partial: 有可独立发布的已核验更新，其他来源存在明确缺口且已披露
+  blocked: 来源、解析、校验、权限或部署失败，保留当前生产版本
+invariants:
+  - 未发布不等于不存在，访问失败不等于没有更新
+  - 原始来源文件不完整时禁止标为已取得完整计划
+  - 不机械滚动年份，不自动套用旧专业组代码
+  - 不推测分专业录取线、精确位次或章程限制
+  - 所有质量门禁通过前禁止发布候选数据

@@ -101,3 +101,15 @@ npm run build
 ## 开源许可
 
 项目原创代码采用 MIT 许可证，见 `LICENSE`。第三方依赖保留各自许可证。公开招生数据及院校名录来自 README 与数据清单中列明的官方来源，不纳入本项目对原创代码的 MIT 授权；使用时请保留来源与采集日期。
+
+## 更新数据工作流
+
+下次向读取本仓库的 Agent 说 **“更新数据，按仓库工作流执行”** 即可。入口见 [AGENTS.md](AGENTS.md)。
+
+- [数据现状与来源地图](docs/DATA_OVERVIEW.md)
+- [完整更新操作手册](docs/DATA_UPDATE_WORKFLOW.md)
+- [YAML 工作流](.agents/workflows/update-data.yaml)
+- [来源检查台账模板](docs/SOURCE_LEDGER.example.json)
+- [更新报告模板](docs/DATA_UPDATE_REPORT.template.md)
+
+工作流由 Agent 执行官方版本发现、原始文件获取、解析适配、差异核对和发布；GitHub Actions 负责确定性校验。现有导入器仍绑定 2026 快照，必须按手册适配后使用，不能仅凭重跑就声称数据最新。核心分数完整性校验已扩展到 500–650 分。

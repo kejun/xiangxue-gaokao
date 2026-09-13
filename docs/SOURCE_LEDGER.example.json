@@ -1,0 +1,25 @@
+{
+  "run_id": "REPLACE_WITH_UTC_RUN_ID",
+  "checked_at": null,
+  "scope": "北京本科普通批",
+  "entries": [
+    {
+      "dataset": "groups",
+      "data_year": null,
+      "title": "填写已打开的官方公告标题",
+      "url": "https://www.bjeea.cn/",
+      "published_at": null,
+      "checked_at": null,
+      "downloaded_at": null,
+      "status": "pending",
+      "sha256": null,
+      "archive_location": null,
+      "official_total_pages": null,
+      "official_total_records": null,
+      "downloaded_pages": null,
+      "parsed_records": null,
+      "count_evidence": null,
+      "notes": "此条仅为模板；逐类、逐文件和分页填写真实证据。不得以入口页代替明细已获取。"
+    }
+  ]
+}

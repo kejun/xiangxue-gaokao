@@ -1,0 +1,29 @@
+name: Data inventory and quality
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: python scripts/data-update-report.py --out .data-update/inventory.json
+      - run: python -m unittest discover -s tests -p 'test_*.py'
+      - run: npm run validate:data
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: data-inventory
+          path: .data-update/inventory.json
+          retention-days: 30
