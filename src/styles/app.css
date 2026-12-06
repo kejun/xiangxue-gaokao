@@ -21,3 +21,5 @@ input::placeholder,textarea::placeholder{color:var(--text-tertiary);opacity:1}se
 
 .subject-filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-left:auto;padding:10px 0}.subject-filters .eligible-check{margin-left:0}
 @media(max-width:767px){.subject-filters{width:100%;margin-left:0;padding:0 0 10px}}
+
+.detail-group-heading{flex-wrap:wrap;gap:12px}.detail-group-heading .subject-filters{padding:0;font-size:14px}
