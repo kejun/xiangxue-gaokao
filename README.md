@@ -20,6 +20,20 @@ npm run build
 
 部署 `dist/` 到静态站点即可，使用 Hash 路由。生产构建会生成 Service Worker，预缓存页面、分包与官方 JSON。仅 HTTPS / localhost 可注册。完整首次访问后可离线使用；首次离线访问不受支持。浏览器清理站点数据会清除个人档案。请勿把个人档案写入公开 JSON。
 
+### GitHub Pages
+
+发布地址：https://kejun.github.io/xiangxue-gaokao/
+
+首次部署需在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。随后每次推送到 `main`，现有校验工作流会依次执行 Python 测试、数据校验、应用测试、默认路径构建和 Pages 子路径构建；全部通过后上传 `dist/` 并部署。也可在 Actions 的 **Validate static application** 工作流中选择 `main` 手动运行。其他分支和拉取请求只执行校验，不发布站点。
+
+本地复现 Pages 构建：
+
+```bash
+VITE_BASE_PATH=/xiangxue-gaokao/ npm run build
+```
+
+不设置 `VITE_BASE_PATH` 时仍使用 `/`，可继续部署到 Vercel 或域名根目录。数据请求、下载清单、静态资源与 Service Worker 均跟随构建路径；离线缓存按站点路径隔离。GitHub Pages 与 Vercel 属于不同站点，浏览器中的个人档案与志愿表不会自动互通。
+
 ## 已实现
 
 - 分数 / 手工位次输入、一分一段区间、同位次跨年换算；500–650 分主探索范围。
